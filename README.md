@@ -210,7 +210,7 @@ Each `.rda` file includes three objects:
     * `SNP`: SNP ID
     * `cM`: SNP position in centimorgan
     * `BP`: SNP position in base pair
-    * `A1`: Effect allele. Coefficients in `weights_pred` are with respect to `A1`. <! -- PLINK bed file counts the number of A1 allele --> 
+    * `A1`: Effect allele. Coefficients in `weights_pred` are with respect to `A1`. <!-- PLINK bed file counts the number of A1 allele --> 
     * `A2`: Other allele
 
 ## 4. Example: Association analysis using pre-trained models
