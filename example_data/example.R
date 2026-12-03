@@ -76,7 +76,7 @@ ngwas <- 22350*74823/(22350+74823)
 
 # Load weights
 ctype <- "T_CD8"
-load(paste0("pretrained_models/twist_weights_",ctype,".rda"))
+load(paste0("pretrained_models/fast_weights_",ctype,".rda"))
 wgtlist.chr <- wgtlist %>% filter(CHR==6)
 weights_pred.chr <- weights_pred[wgtlist.chr$ID]
 genos.chr <- read_plink("example_data/1000G.EUR.6")
@@ -91,7 +91,7 @@ str(res$out.tbl)
 library(qqman)
 png(filename=paste0("example_data/QQ_",ctype,"_chr6.png"), width=2500, height = 900, res=300)
 par(mfrow=c(1,3))
-qq(res$out.tbl$p.global, main="Global test", ylim=c(0,220))
-qq(res$out.tbl$p.dynamic, main="Dynamic test", ylim=c(0,220))
-qq(res$out.tbl$p.nonlinear, main="Nonlinear test", ylim=c(0,220))
+qq(res$out.tbl$p.global, main="Global test", ylim=c(0,260))
+qq(res$out.tbl$p.dynamic, main="Dynamic test", ylim=c(0,260))
+qq(res$out.tbl$p.nonlinear, main="Nonlinear test", ylim=c(0,260))
 dev.off()

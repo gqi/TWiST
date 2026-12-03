@@ -77,7 +77,7 @@ dim(model$Wmat)
 # [1] 427   7
 ```
 
-Train prediction models for all the genes (about 8 minutes), and save them in the same format as the pre-trained models:
+Train prediction models for all the genes (about 8 minutes), and save them together with `wgtlist` and `bim_train`, which are the inputs of Stage 2:
 ```
 weights_pred <- vector("list", length=nrow(wgtlist))
 names(weights_pred) <- wgtlist$ID
@@ -191,7 +191,7 @@ Codes for simulating this example dataset are provided [here](/example_data/simu
 
 ## 3. Pre-trained models
 
-Download pre-trained models for three immune cell types from folder `pretrained_models`: `twist_weights_T_CD4.rda` (CD4+ T cells), `twist_weights_T_CD8.rda` (CD8+ T cells), `twist_weights_B.rda` (B cells). These models were trained on OneK1K data using the original TWiST method.
+Download pre-trained models for three immune cell types from folder `pretrained_models`: `fast_weights_T_CD4.rda` (CD4+ T cells), `fast_weights_T_CD8.rda` (CD8+ T cells), `fast_weights_B.rda` (B cells). These models were trained on OneK1K data using fast-TWiST. Models trained using the original TWiST method are also provided: `twist_weights_T_CD4.rda`, `twist_weights_T_CD8.rda`, `twist_weights_B.rda`.
 
 Each `.rda` file includes three objects:
 * `wgtlist`: Information of genes for which the model has been trained. A data frame of five columns:
@@ -235,7 +235,7 @@ Load pre-trained models and subset to chromosome 6 (using CD8+ T cells as an exa
 ```
 # Load weights
 ctype <- "T_CD8"
-load(paste0("pretrained_models/twist_weights_",ctype,".rda"))
+load(paste0("pretrained_models/fast_weights_",ctype,".rda"))
 wgtlist.chr <- wgtlist %>% filter(CHR==6)
 weights_pred.chr <- weights_pred[wgtlist.chr$ID]
 ```
@@ -258,16 +258,16 @@ names(res)
 # [1] "out.tbl"   "betal"     "var.betal" "beta"      "var.beta"  "knots"  
 
 str(res$out.tbl)
-# 'data.frame':	80 obs. of  10 variables:
-#  $ ID         : chr  "ENSG00000112679" "ENSG00000170542" "ENSG00000124570" "ENSG00000214113" ...
+# 'data.frame':	190 obs. of  10 variables:
+#  $ ID         : chr  "ENSG00000112306" "ENSG00000156508" "ENSG00000231500" "ENSG00000198755" ...
 #  $ CHR        : int  6 6 6 6 6 6 6 6 6 6 ...
-#  $ P0         : int  291630 2887500 2948393 5102827 10723148 16129356 18224099 24705294 24804513 26104104 ...
-#  $ P1         : int  351355 2903514 2972090 5261172 10731362 16148479 18265054 24721064 24936188 26104518 ...
-#  $ tss        : int  291630 2903514 2972090 5261172 10723148 16129356 18265054 24721064 24936188 26104104 ...
-#  $ sigma2     : num  2.06e-09 2.06e-09 2.06e-09 2.06e-09 2.06e-09 ...
-#  $ p.global   : num  0.779 0.133 0.1534 0.7266 0.0599 ...
-#  $ p.dynamic  : num  0.604 0.655 0.332 0.466 0.167 ...
-#  $ p.nonlinear: num  0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 0.05 ...
+#  $ P0         : int  133135580 74225473 33239825 35436185 34385231 31321649 31548302 31236526 86370710 29909037 ...
+#  $ P1         : int  133138703 74233340 33244287 35438562 34393902 31324219 31550299 31239882 86388451 29913661 ...
+#  $ tss        : int  133135580 74233340 33239825 35436185 34393902 31324219 31550299 31239882 86388451 29909037 ...
+#  $ sigma2     : num  2.06e-09 2.06e-09 2.98e+03 2.06e-09 2.21e+02 ...
+#  $ p.global   : num  6.01e-01 6.31e-01 4.57e-22 7.68e-01 1.67e-01 ...
+#  $ p.dynamic  : num  4.40e-01 6.41e-01 9.49e-14 9.69e-01 1.12e-01 ...
+#  $ p.nonlinear: num  5.00e-02 5.00e-02 1.29e-11 5.00e-02 2.08e-02 ...
 #  $ degree     : num  3 3 3 3 3 3 3 3 3 3 ...
 ```
 
@@ -275,9 +275,9 @@ Create QQ plots for global, dynamic and nonlinear tests:
 ```
 library(qqman)
 par(mfrow=c(1,3))
-qq(res$out.tbl$p.global, main="Global test", ylim=c(0,220))
-qq(res$out.tbl$p.dynamic, main="Dynamic test", ylim=c(0,220))
-qq(res$out.tbl$p.nonlinear, main="Nonlinear test", ylim=c(0,220))
+qq(res$out.tbl$p.global, main="Global test", ylim=c(0,260))
+qq(res$out.tbl$p.dynamic, main="Dynamic test", ylim=c(0,260))
+qq(res$out.tbl$p.nonlinear, main="Nonlinear test", ylim=c(0,260))
 ```
 
 <img src="/example_data/QQ_T_CD8_chr6.png" alt="QQ" width="800"/>
@@ -285,3 +285,5 @@ qq(res$out.tbl$p.nonlinear, main="Nonlinear test", ylim=c(0,220))
 ## 5.Reference
 
 Qi G, Lila E, Ji Z, Shojaie A, Battle A, Sun W. Transcriptome-wide association studies at cell state level using single-cell eQTL data. *Cell Genomics* (2026). https://www.cell.com/cell-genomics/fulltext/S2666-979X(25)00316-7.
+
+Yu S, Chen J, Sakaue S, Sun W, Lila E, Qi G. Scalable cell-state-resolved TWAS identified dynamic autoimmune disease genes along functional programs. *medRxiv* (2026). https://www.medrxiv.org/content/10.64898/2026.11.20.26368605v1.
